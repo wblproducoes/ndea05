@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard</title>
+  <link href="/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container">
+      <a class="navbar-brand" href="/">
+        <img src="<%= logoUrl %>" alt="Logo" style="max-height:40px">
+      </a>
+      <div class="ms-auto dropdown">
+        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown"><%= user?.name %></a>
+        <div class="dropdown-menu dropdown-menu-end">
+          <a class="dropdown-item" href="/me">Meus dados</a>
+          <a class="dropdown-item" href="/logout">Sair</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <div class="container py-4">
+    <h1 class="h4 mb-2">Dashboard</h1>
+    <p class="text-muted">Bem-vindo, <%= user?.name %></p>
+    <div class="row g-3">
+      <div class="col-md-3">
+        <div class="card"><div class="card-body">Card 1</div></div>
+      </div>
+      <div class="col-md-3">
+        <div class="card"><div class="card-body">Card 2</div></div>
+      </div>
+      <div class="col-md-3">
+        <div class="card"><div class="card-body">Card 3</div></div>
+      </div>
+      <div class="col-md-3">
+        <div class="card"><div class="card-body">Card 4</div></div>
+      </div>
+    </div>
+  </div>
+  <footer class="text-center py-4">© <%= new Date().getFullYear() %></footer>
+  <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const ioClient = io()
+    ioClient.on('notify', (msg) => {
+      console.log(msg)
+    })
+  </script>
+</body>
+</html>

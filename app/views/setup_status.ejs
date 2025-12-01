@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Status do Setup</title>
+  <link href="/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+  <div class="container py-4">
+    <div class="text-center mb-4">
+      <img src="<%= logoUrl %>" alt="Logo" style="max-height:64px">
+    </div>
+    <div class="card">
+      <div class="card-body">
+        <h1 class="h5 mb-3">Diagnóstico do Setup</h1>
+        <ul class="list-group">
+          <li class="list-group-item">Conexão com DB: <strong><%= hasPool ? 'OK' : 'Indisponível' %></strong> <% if (!hasPool && dbError) { %><span class="text-danger">(<%= dbError %>)</span><% } %></li>
+          <li class="list-group-item">Prefixo de tabela: <code><%= prefix || '(vazio)' %></code></li>
+          <li class="list-group-item">Tabela users existe: <strong><%= tableExists ? 'Sim' : 'Não' %></strong></li>
+          <li class="list-group-item">Usuário id=1 presente: <strong><%= hasId1 ? 'Sim' : 'Não' %></strong></li>
+          <li class="list-group-item">Admins ativos: <strong><%= admins %></strong></li>
+          <li class="list-group-item">SETUP_TOKEN definido: <strong><%= tokenSet ? 'Sim' : 'Não' %></strong></li>
+        </ul>
+        <div class="mt-3">
+          <a class="btn btn-primary" href="/setup">Ir para Setup</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

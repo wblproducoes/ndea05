@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Setup do Sistema</title>
+  <link href="/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-md-7">
+        <div class="text-center mb-4">
+          <img src="<%= logoUrl %>" alt="Logo" style="max-height:64px">
+        </div>
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h1 class="h5 mb-3">Setup Inicial</h1>
+            <p class="text-muted">Este procedimento criará as tabelas necessárias e o primeiro usuário administrador.</p>
+            <% if (typeof errors !== 'undefined' && errors && errors.length) { %>
+            <div class="alert alert-danger" role="alert">
+              <ul class="mb-0">
+                <% errors.forEach(function(err){ %>
+                  <li><%= err %></li>
+                <% }) %>
+              </ul>
+            </div>
+            <% } %>
+            <form method="post" action="/setup" novalidate>
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <% if (!hasPool) { %>
+              <h2 class="h6 mt-3">Configuração do Banco</h2>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">Host</label>
+                  <input type="text" name="DB_HOST" class="form-control" required value="<%= (form && form.DB_HOST) || '' %>">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Porta</label>
+                  <input type="number" name="DB_PORT" class="form-control" value="<%= (form && form.DB_PORT) || 3306 %>">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Usuário</label>
+                  <input type="text" name="DB_USER" class="form-control" required value="<%= (form && form.DB_USER) || '' %>">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Senha</label>
+                  <input type="password" name="DB_PASS" class="form-control">
+                </div>
+                <div class="col-md-12">
+                  <label class="form-label">Database</label>
+                  <input type="text" name="DB_NAME" class="form-control" required value="<%= (form && form.DB_NAME) || '' %>">
+                </div>
+                <div class="col-md-12">
+                  <label class="form-label">Prefixo de Tabela (opcional)</label>
+                  <input type="text" name="DB_TABLE_PREFIX" class="form-control" value="<%= (form && form.DB_TABLE_PREFIX) || prefix || '' %>">
+                </div>
+                <div class="col-md-12 form-check mt-2">
+                  <input type="checkbox" name="SAVE_ENV" class="form-check-input" id="saveEnv">
+                  <label class="form-check-label" for="saveEnv">Salvar configurações no .env (desenvolvimento)</label>
+                </div>
+              </div>
+              <% } %>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">Nome</label>
+                  <input type="text" name="name" class="form-control" required value="<%= (form && form.name) || '' %>">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Usuário</label>
+                  <input type="text" name="username" class="form-control" required minlength="5" maxlength="32" value="<%= (form && form.username) || '' %>">
+                </div>
+                <div class="col-md-12">
+                  <label class="form-label">Email</label>
+                  <input type="email" name="email" class="form-control" required value="<%= (form && form.email) || '' %>">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Senha</label>
+                  <input type="password" name="password" class="form-control" required minlength="8" maxlength="32">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Confirmar senha</label>
+                  <input type="password" name="confirm_password" class="form-control" required minlength="8" maxlength="32">
+                </div>
+              </div>
+              <button class="btn btn-primary mt-3" type="submit">Criar tabelas e administrador</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/validation.js"></script>
+</body>
+</html>

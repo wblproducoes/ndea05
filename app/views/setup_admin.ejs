@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Criar primeiro administrador</title>
+  <link href="/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h1 class="h5 mb-3">Criar primeiro administrador</h1>
+            <form method="post" action="/setup/admin" novalidate>
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">Nome</label>
+                  <input type="text" name="name" class="form-control" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Usuário</label>
+                  <input type="text" name="username" class="form-control" required minlength="5" maxlength="32">
+                </div>
+                <div class="col-md-12">
+                  <label class="form-label">Email</label>
+                  <input type="email" name="email" class="form-control" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Senha</label>
+                  <input type="password" name="password" class="form-control" required minlength="8" maxlength="32">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Confirmar senha</label>
+                  <input type="password" name="confirm_password" class="form-control" required minlength="8" maxlength="32">
+                </div>
+              </div>
+              <button class="btn btn-primary mt-3" type="submit">Criar</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/validation.js"></script>
+</body>
+</html>

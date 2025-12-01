@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login</title>
+  <link href="/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-md-4">
+        <div class="text-center mb-4">
+          <img src="<%= logoUrl %>" alt="Logo" style="max-height:64px">
+        </div>
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h1 class="h5 mb-3">Entrar</h1>
+            <form method="post" action="/login" novalidate>
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <div class="mb-3">
+                <label class="form-label">Usuário</label>
+                <input type="text" name="username" class="form-control" required minlength="5" maxlength="32">
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Senha</label>
+                <input type="password" name="password" class="form-control" required minlength="8" maxlength="32">
+              </div>
+              <button class="btn btn-primary w-100" type="submit">Login</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/validation.js"></script>
+ </body>
+</html>
